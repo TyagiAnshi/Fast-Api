@@ -29,6 +29,12 @@ def view_all():
     data = load_data()
     return data 
 
+@app.post("/post_data")
+def post_data():
+    data = load_data()
+    return [Patient(**patient) for patient in data]
+
+
 @app.get('/pateint/{p_id}')
 def view_patient(p_id:int):
     data = load_data()
